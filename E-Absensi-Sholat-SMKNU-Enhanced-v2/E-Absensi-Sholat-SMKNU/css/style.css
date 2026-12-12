@@ -1,0 +1,2587 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root {
+    --navy: #102f50;
+    --navy2: #19466b;
+    --green: #16865f;
+    --green2: #20a875;
+    --mint: #eaf6f0;
+    --ink: #1c2d3d;
+    --muted: #788795;
+    --line: #e7edf1;
+    --bg: #f4f7f9;
+    --white: #fff;
+    --red: #c44d4d;
+    --amber: #b87919;
+    --shadow: 0 12px 32px #173c5710;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px 'DM Sans', sans-serif;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: #b7d9cd;
+}
+
+.eyebrow.green {
+    color: var(--green);
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.btn {
+    border: 0;
+    border-radius: 11px;
+    padding: 11px 16px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--green), #0d7352);
+    color: #fff;
+    box-shadow: 0 8px 18px #16865f2b;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+}
+
+.btn-light {
+    background: #edf4f7;
+    color: var(--navy);
+}
+
+.btn-outline {
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+}
+
+.btn-danger {
+    background: #fff0ef;
+    color: #ad3d39;
+}
+
+.btn-wide {
+    width: 100%;
+    padding: 14px;
+}
+
+/* LOGIN */
+
+.login-screen {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(360px, 1.08fr) minmax(400px, .92fr);
+    background: white;
+}
+
+.login-visual {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: url('../assets/images/sekolah.webp') center/cover no-repeat;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 38px 6vw 30px;
+}
+
+.visual-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, #092b49ed 0%, #0d3859c9 48%, #0b4538b8 100%);
+}
+
+.school-brand,
+.visual-copy,
+.visual-footer {
+    position: relative;
+    z-index: 1;
+}
+
+.school-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.school-brand img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    background: white;
+    border-radius: 15px;
+    padding: 4px;
+}
+
+.school-brand b {
+    display: block;
+    font: 800 13px 'Plus Jakarta Sans';
+    letter-spacing: .5px;
+}
+
+.school-brand span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #c6e5d9;
+    margin-top: 5px;
+}
+
+.visual-copy {
+    margin: auto 0;
+    max-width: 570px;
+    padding: 70px 0;
+}
+
+.visual-copy h1 {
+    font: 800 clamp(40px, 5vw, 66px)/1.13 'Plus Jakarta Sans';
+    letter-spacing: -2px;
+    margin: 20px 0;
+}
+
+.visual-copy h1 em {
+    color: #7fe0b6;
+    font-style: normal;
+}
+
+.visual-copy p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #e0edf3;
+    max-width: 440px;
+}
+
+.visual-meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+    color: #d4eee3;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.visual-footer {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #d2e2e8;
+}
+
+.visual-footer span {
+    padding: 0 8px;
+    color: #80d9b2;
+}
+
+.login-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 42px 34px;
+    position: relative;
+}
+
+.login-box {
+    width: min(410px, 100%);
+}
+
+.login-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--mint);
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.login-box h2 {
+    font: 800 29px 'Plus Jakarta Sans';
+    margin: 10px 0;
+}
+
+.login-box form {
+    margin-top: 28px;
+    display: grid;
+    gap: 10px;
+}
+
+.login-box label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #42576a;
+    margin-top: 5px;
+}
+
+.input-wrap {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dfe7ec;
+    border-radius: 11px;
+    padding: 0 12px;
+    background: #fff;
+    gap: 10px;
+    color: #8b9aa5;
+}
+
+.input-wrap:focus-within {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px #16865f16;
+}
+
+.input-wrap input {
+    border: 0;
+    outline: 0;
+    flex: 1;
+    min-width: 0;
+    padding: 13px 0;
+    color: var(--ink);
+}
+
+/* TOMBOL LIHAT PASSWORD */
+
+.eye-btn {
+    border: 0;
+    background: transparent;
+    color: #89969f;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.eye-btn svg {
+    width: 19px;
+    height: 19px;
+}
+
+.eye-btn:hover {
+    color: var(--green);
+}
+
+.form-error {
+    font-size: 12px;
+    color: var(--red);
+    min-height: 15px;
+    margin: 0;
+}
+
+.login-help {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    margin-top: 25px;
+    padding: 13px;
+    background: #f4f8fa;
+    border-radius: 12px;
+}
+
+.login-help p {
+    margin: 0;
+    color: #687987;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.help-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #dfeaf0;
+    color: var(--navy);
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex: none;
+}
+
+.login-copyright {
+    position: absolute;
+    bottom: 22px;
+    color: #96a3ad;
+    font-size: 10px;
+    text-align: center;
+}
+
+.login-mobile-brand {
+    display: none;
+}
+
+/* LAYOUT UTAMA */
+
+.app-shell {
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 260px;
+    background: linear-gradient(180deg, #102f50, #0c2945);
+    color: #fff;
+    padding: 22px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+    box-shadow: 8px 0 28px #0c29451a;
+}
+
+.side-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 8px 21px;
+    border-bottom: 1px solid #ffffff20;
+}
+
+.side-brand img {
+    width: 47px;
+    height: 47px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 3px;
+    object-fit: contain;
+}
+
+.side-brand b {
+    display: block;
+    font: 800 10px 'Plus Jakarta Sans';
+    letter-spacing: .4px;
+}
+
+.side-brand small {
+    display: block;
+    color: #a8c4d5;
+    font-size: 9px;
+    letter-spacing: 1.6px;
+    margin-top: 4px;
+}
+
+.side-school {
+    font-size: 9px;
+    letter-spacing: 1.7px;
+    font-weight: 800;
+    color: #7fa4bc;
+    padding: 22px 12px 9px;
+}
+
+.sidebar nav {
+    display: grid;
+    gap: 5px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border: 0;
+    background: transparent;
+    color: #c4d4df;
+    padding: 12px 13px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 12px;
+    text-align: left;
+    width: 100%;
+}
+
+.nav-item span {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #ffffff17;
+    color: #fff;
+}
+
+.nav-item.active {
+    box-shadow: inset 3px 0 #50c996;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.mini-school {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #ffffff10;
+    border: 1px solid #ffffff1c;
+    padding: 12px;
+    border-radius: 12px;
+    margin: 14px 2px;
+}
+
+.mini-school > span {
+    color: #7fe0b6;
+    font-size: 20px;
+}
+
+.mini-school b {
+    font-size: 10px;
+    display: block;
+}
+
+.mini-school small {
+    font-size: 9px;
+    color: #a9c2d2;
+    display: block;
+    margin-top: 4px;
+}
+
+.logout-link {
+    color: #ffcfca;
+}
+
+.main-area {
+    margin-left: 260px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    height: 72px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 34px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.breadcrumb {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 11px;
+    color: #98a5af;
+}
+
+.breadcrumb b {
+    color: #d1d9df;
+}
+
+.breadcrumb strong {
+    color: var(--navy);
+    font-size: 12px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.today-chip {
+    font-size: 11px;
+    color: #687987;
+    background: #f5f8fa;
+    padding: 9px 12px;
+    border-radius: 9px;
+}
+
+.today-chip span:first-child {
+    color: var(--green);
+    margin-right: 5px;
+}
+
+.top-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: #e4f3ec;
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.top-user b {
+    display: block;
+    font-size: 11px;
+}
+
+.top-user small {
+    display: block;
+    color: #8a98a3;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.page-content {
+    width: min(1450px, 100%);
+    padding: 29px 34px 40px;
+    flex: 1;
+}
+
+.app-footer {
+    padding: 16px 34px;
+    border-top: 1px solid var(--line);
+    font-size: 10px;
+    color: #98a5af;
+}
+
+.app-footer span {
+    padding: 0 7px;
+}
+
+.page-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.page-heading h1 {
+    font: 800 25px 'Plus Jakarta Sans';
+    margin: 0 0 7px;
+    color: #183650;
+}
+
+.page-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* DASHBOARD */
+
+.welcome-banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    padding: 27px 30px;
+    color: white;
+    background: linear-gradient(100deg, #103b5d, #176c60);
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 160px;
+}
+
+.welcome-banner:after {
+    content: "☾";
+    position: absolute;
+    right: 7%;
+    top: -45px;
+    font-size: 190px;
+    color: #ffffff0d;
+}
+
+.welcome-banner .eyebrow {
+    color: #a6dfc7;
+}
+
+.welcome-banner h2 {
+    font: 800 24px 'Plus Jakarta Sans';
+    margin: 10px 0;
+}
+
+.welcome-banner p {
+    margin: 0;
+    color: #d2e6e8;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.welcome-mark {
+    position: relative;
+    z-index: 1;
+    width: 100px;
+    height: 100px;
+    border: 1px solid #ffffff36;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 48px;
+    color: #a5e6c8;
+    margin-right: 4%;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.stat-card,
+.panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.stat-card {
+    padding: 17px;
+    display: flex;
+    gap: 13px;
+    align-items: center;
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: #eaf5ef;
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    flex: none;
+}
+
+.stat-icon.blue {
+    background: #eaf1f8;
+    color: #2c6690;
+}
+
+.stat-icon.gold {
+    background: #fff5e5;
+    color: #b87919;
+}
+
+.stat-icon.red {
+    background: #fff0ef;
+    color: #c44d4d;
+}
+
+.stat-card small {
+    font-size: 10px;
+    color: #84929d;
+    display: block;
+}
+
+.stat-card strong {
+    font: 800 23px 'Plus Jakarta Sans';
+    display: block;
+    margin-top: 5px;
+    color: #1c3b54;
+}
+
+.panel {
+    padding: 19px;
+    margin-bottom: 16px;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.panel-head h3 {
+    font: 700 14px 'Plus Jakarta Sans';
+    margin: 0;
+    color: #203b50;
+}
+
+.panel-head p {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 5px 0 0;
+}
+
+.panel-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.prayer-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.prayer-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    background: linear-gradient(145deg, #fff, #f8fbfa);
+}
+
+.prayer-card .prayer-symbol {
+    width: 31px;
+    height: 31px;
+    border-radius: 10px;
+    background: #eaf5ef;
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    margin-bottom: 10px;
+}
+
+.prayer-card b {
+    display: block;
+    font-size: 12px;
+    color: #23435a;
+}
+
+.prayer-card strong {
+    display: block;
+    font: 800 17px 'Plus Jakarta Sans';
+    margin: 5px 0;
+    color: var(--green);
+}
+
+.prayer-card small {
+    font-size: 9px;
+    color: #84929d;
+}
+
+.status-note {
+    padding: 13px 15px;
+    border-radius: 11px;
+    background: #f0f7f3;
+    border: 1px solid #dceee4;
+    color: #3d725a;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.status-note.warn {
+    background: #fff7e9;
+    border-color: #f5e7c7;
+    color: #946a22;
+}
+
+.status-note.info {
+    background: #edf5fa;
+    border-color: #dceaf3;
+    color: #456e8c;
+}
+
+/* FORM DAN TABEL */
+
+.toolbar {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.field-control {
+    border: 1px solid #dfe7ec;
+    background: white;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 11px;
+    color: #405769;
+    outline: 0;
+}
+
+.field-control:focus {
+    border-color: var(--green);
+}
+
+.table-wrap {
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 12px 10px;
+    border-bottom: 1px solid #edf1f4;
+    font-size: 11px;
+}
+
+th {
+    font-size: 9px;
+    letter-spacing: .8px;
+    color: #8a99a4;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+td {
+    color: #41596b;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #e9f5ee;
+    color: #16865f;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.badge.pending {
+    background: #fff4df;
+    color: #a56e17;
+}
+
+.badge.danger {
+    background: #ffefed;
+    color: #b94d45;
+}
+
+.badge.neutral {
+    background: #edf2f5;
+    color: #637887;
+}
+
+.empty-state {
+    text-align: center;
+    color: #97a5af;
+    padding: 30px 10px;
+    font-size: 12px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.form-field {
+    display: grid;
+    gap: 6px;
+}
+
+.form-field label {
+    font-size: 10px;
+    font-weight: 800;
+    color: #526879;
+}
+
+.form-field input,
+.form-field select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #dfe7ec;
+    border-radius: 9px;
+    outline: 0;
+    background: #fff;
+    color: #30495c;
+    font-size: 11px;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    border-color: var(--green);
+}
+
+.form-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.btn-sm {
+    padding: 8px 11px;
+    font-size: 10px;
+}
+
+/* QR DAN PROFIL */
+
+.qr-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 16px;
+}
+
+.qr-preview {
+    background: #f7fafb;
+    border: 1px dashed #cbd8df;
+    border-radius: 14px;
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.qr-preview #qrcode {
+    padding: 12px;
+    background: #fff;
+    border-radius: 10px;
+}
+
+.qr-preview h3 {
+    font: 800 16px 'Plus Jakarta Sans';
+    margin: 15px 0 5px;
+}
+
+.qr-preview p {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.scan-box {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.scan-frame {
+    background: #f4f8fa;
+    border: 1px dashed #c9d7df;
+    border-radius: 15px;
+    padding: 15px;
+}
+
+.scan-frame #reader {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: #f7fafb;
+    border-radius: 13px;
+}
+
+.profile-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    background: #e4f3ec;
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.toast {
+    background: #173b57;
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 11px;
+    box-shadow: var(--shadow);
+    font-size: 11px;
+    max-width: 340px;
+    animation: slide .25s ease;
+}
+
+.toast.error {
+    background: #a33e3a;
+}
+
+.toast.success {
+    background: #176b50;
+}
+
+@keyframes slide {
+    from {
+        transform: translateY(-8px);
+        opacity: 0;
+    }
+
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+#toast-stack {
+    position: fixed;
+    right: 20px;
+    top: 18px;
+    z-index: 100;
+    display: grid;
+    gap: 8px;
+}
+
+.icon-btn {
+    border: 0;
+    background: #edf3f6;
+    color: #24465f;
+    border-radius: 9px;
+    padding: 8px 11px;
+}
+
+.mobile-only {
+    display: none;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 1050px) {
+    .sidebar {
+        width: 225px;
+    }
+
+    .main-area {
+        margin-left: 225px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .page-content {
+        padding: 24px;
+    }
+
+    .topbar {
+        padding: 0 24px;
+    }
+
+    .qr-layout {
+        grid-template-columns: 1fr 260px;
+    }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 760px) {
+    .login-screen {
+        grid-template-columns: 1fr;
+    }
+
+    .login-visual {
+        display: none;
+    }
+
+    .login-side {
+        min-height: 100vh;
+        padding: 25px 23px 60px;
+    }
+
+    .login-mobile-brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 45px;
+        width: min(410px, 100%);
+    }
+
+    .login-mobile-brand img {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+    }
+
+    .login-mobile-brand b,
+    .login-mobile-brand small {
+        display: block;
+    }
+
+    .login-mobile-brand b {
+        font-size: 12px;
+    }
+
+    .login-mobile-brand small {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 3px;
+    }
+
+    .login-box {
+        margin: auto;
+    }
+
+    .login-copyright {
+        bottom: 18px;
+        font-size: 9px;
+    }
+
+    .sidebar {
+        transform: translateX(-105%);
+        transition: transform .25s;
+        width: 270px;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-area {
+        margin-left: 0;
+    }
+
+    .mobile-only {
+        display: inline-flex;
+    }
+
+    .topbar {
+        height: 62px;
+        padding: 0 14px;
+    }
+
+    .breadcrumb span,
+    .breadcrumb b {
+        display: none;
+    }
+
+    .topbar-right {
+        gap: 10px;
+    }
+
+    .today-chip {
+        display: none;
+    }
+
+    .top-user small {
+        display: none;
+    }
+
+    .top-user b {
+        font-size: 10px;
+    }
+
+    .page-content {
+        padding: 19px 14px 30px;
+    }
+
+    .page-heading h1 {
+        font-size: 21px;
+    }
+
+    .welcome-banner {
+        padding: 21px;
+        min-height: 150px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 20px;
+    }
+
+    .welcome-mark {
+        display: none;
+    }
+
+    .stats-grid {
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .stat-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .stat-card strong {
+        font-size: 19px;
+    }
+
+    .prayer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid,
+    .qr-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .app-footer {
+        padding: 14px;
+    }
+
+    .panel-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .toolbar {
+        width: 100%;
+    }
+
+    .toolbar .field-control {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+/* ===== E-ABSENSI REFINEMENT ===== */
+
+/* Ikon dan aksesibilitas */
+
+svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #d4a84d88;
+    outline-offset: 2px;
+}
+
+.nav-item span {
+    display: grid;
+    place-items: center;
+}
+
+.nav-item span svg {
+    width: 19px;
+    height: 19px;
+}
+
+.icon-btn svg {
+    width: 19px;
+    height: 19px;
+}
+
+.top-user .avatar,
+.image-avatar {
+    object-fit: cover;
+    overflow: hidden;
+}
+
+/* Dashboard refinement */
+
+.welcome-banner {
+    background: linear-gradient(112deg, #102f50 0%, #145b54 75%, #1b755d 100%);
+}
+
+.welcome-banner:after {
+    content: "";
+    width: 230px;
+    height: 230px;
+    border: 1px solid #ffffff12;
+    border-radius: 50%;
+    right: 5%;
+    top: -90px;
+}
+
+.welcome-meta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    color: #c6e6da;
+    font-size: 11px;
+}
+
+.welcome-avatar {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffffff65;
+    box-shadow: 0 8px 24px #001a1a33;
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-banner .avatar:not(img) {
+    display: grid;
+    place-items: center;
+    background: #ffffff20;
+    color: white;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.stat-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.prayer-symbol svg {
+    width: 18px;
+    height: 18px;
+}
+
+.prayer-card.is-done {
+    border-color: #b9e2cd;
+    background: #f3fbf6;
+}
+
+.prayer-card small {
+    display: block;
+    line-height: 1.5;
+    min-height: 27px;
+}
+
+.dashboard-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(260px, .8fr);
+    gap: 16px;
+}
+
+.dashboard-columns .panel {
+    min-width: 0;
+}
+
+.chart-bars {
+    display: grid;
+    gap: 15px;
+}
+
+.chart-row {
+    display: grid;
+    grid-template-columns: 65px minmax(40px, 1fr) 28px;
+    gap: 10px;
+    align-items: center;
+    font-size: 11px;
+    color: #536b7b;
+}
+
+.chart-row b {
+    text-align: right;
+    color: var(--navy);
+}
+
+.chart-track {
+    height: 9px;
+    border-radius: 20px;
+    background: #edf2f4;
+    overflow: hidden;
+}
+
+.chart-track i {
+    display: block;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #16865f, #53bb91);
+}
+
+.chart-caption {
+    font-size: 10px;
+    color: var(--muted);
+    margin: 18px 0 0;
+}
+
+.summary-ring {
+    width: 128px;
+    height: 128px;
+    border: 9px solid #e2f2e9;
+    border-top-color: #16865f;
+    border-right-color: #16865f;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 5px auto 18px;
+}
+
+.summary-ring strong {
+    font: 800 25px 'Plus Jakarta Sans';
+    color: var(--navy);
+}
+
+.summary-ring small {
+    font-size: 9px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 2px;
+    border-bottom: 1px solid #eef2f4;
+    font-size: 11px;
+    color: #607383;
+}
+
+.summary-line b {
+    color: var(--navy);
+}
+
+.dashboard-actions {
+    margin-top: 15px;
+}
+
+.dashboard-actions .btn {
+    flex: 1;
+    padding-inline: 9px;
+    font-size: 10px;
+}
+
+/* Jadwal salat berikutnya */
+
+.next-prayer-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 25px;
+    border-radius: 16px;
+    background: linear-gradient(110deg, #fff, #f0f8f4);
+    border: 1px solid #dceee4;
+    margin-bottom: 17px;
+}
+
+.next-prayer-card small {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    font-weight: 800;
+    color: #668477;
+}
+
+.next-prayer-card h3 {
+    font: 800 20px 'Plus Jakarta Sans';
+    margin: 7px 0 2px;
+    color: var(--navy);
+}
+
+.next-prayer-card strong {
+    font: 800 23px 'Plus Jakarta Sans';
+    color: var(--green);
+}
+
+.next-prayer-card p {
+    font-size: 11px;
+    color: #688174;
+    margin: 7px 0 0;
+}
+
+.next-prayer-symbol {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    background: #e2f3e9;
+    color: #16865f;
+    display: grid;
+    place-items: center;
+}
+
+.next-prayer-symbol svg {
+    width: 30px;
+    height: 30px;
+}
+
+/* Notifikasi */
+
+.student-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.notification-bell {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    padding: 7px;
+}
+
+.notification-count {
+    position: absolute;
+    right: -4px;
+    top: -5px;
+    min-width: 17px;
+    height: 17px;
+    border-radius: 20px;
+    background: #c54d48;
+    color: white;
+    font-size: 9px;
+    display: grid;
+    place-items: center;
+    border: 2px solid white;
+}
+
+.notification-popover {
+    position: fixed;
+    right: 24px;
+    top: 66px;
+    width: min(360px, calc(100vw - 28px));
+    max-height: 70vh;
+    overflow: auto;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    box-shadow: 0 18px 50px #0c29452b;
+    z-index: 60;
+}
+
+.notification-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.notification-head b,
+.notification-head small {
+    display: block;
+}
+
+.notification-head small {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.notification-list {
+    padding: 6px 14px;
+}
+
+.notification-item {
+    display: flex;
+    gap: 11px;
+    padding: 12px 2px;
+    border-bottom: 1px solid #f0f3f5;
+}
+
+.notification-item:last-child {
+    border-bottom: 0;
+}
+
+.notification-item b {
+    font-size: 11px;
+    color: var(--navy);
+}
+
+.notification-item p {
+    font-size: 10px;
+    color: #617483;
+    line-height: 1.5;
+    margin: 4px 0;
+}
+
+.notification-item small {
+    font-size: 9px;
+    color: #9aa7b0;
+}
+
+.notification-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #16865f;
+    margin-top: 4px;
+    flex: none;
+}
+
+.notification-dot.prayer {
+    background: #c99a3d;
+}
+
+/* Profil */
+
+.profile-hero {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 8px 0 22px;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+}
+
+.profile-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: #e4f3ec;
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    font-weight: 800;
+    overflow: hidden;
+    flex: none;
+}
+
+.profile-identity {
+    flex: 1;
+    min-width: 150px;
+}
+
+.profile-identity h2 {
+    font: 800 20px 'Plus Jakarta Sans';
+    margin: 7px 0 3px;
+    color: var(--navy);
+}
+
+.profile-identity p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.profile-fields {
+    margin-top: 20px;
+}
+
+.avatar-preview-wrap {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px;
+    background: #f7faf8;
+    border-radius: 12px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.avatar-preview-wrap img {
+    width: 92px;
+    height: 92px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.profile-tools {
+    margin-top: 24px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+}
+
+.profile-tool-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+}
+
+.profile-tool-head b {
+    font-size: 12px;
+    color: var(--navy);
+}
+
+.profile-tool-head p {
+    font-size: 10px;
+    color: var(--muted);
+    margin: 5px 0 0;
+}
+
+/* Switch */
+
+.switch {
+    position: relative;
+    width: 44px;
+    height: 25px;
+    flex: none;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.switch span {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: #cbd5dc;
+    transition: .2s;
+    cursor: pointer;
+}
+
+.switch span:before {
+    content: "";
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    left: 3px;
+    top: 3px;
+    border-radius: 50%;
+    background: white;
+    transition: .2s;
+}
+
+.switch input:checked + span {
+    background: #16865f;
+}
+
+.switch input:checked + span:before {
+    transform: translateX(19px);
+}
+
+.reminder-select {
+    max-width: 280px;
+    margin-top: 16px;
+}
+
+/* Instalasi aplikasi */
+
+.install-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    margin-top: 17px;
+    border-radius: 13px;
+    background: #f5f8fa;
+    border: 1px solid var(--line);
+}
+
+.install-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: #e6f3eb;
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    flex: none;
+}
+
+.install-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.install-card > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.install-card b {
+    font-size: 12px;
+    color: var(--navy);
+}
+
+.install-card p {
+    font-size: 10px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 4px 0;
+}
+
+.install-card small {
+    font-size: 9px;
+    color: #758693;
+}
+
+.profile-bottom {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.image-avatar {
+    display: block;
+    border-radius: 50%;
+}
+
+.top-user .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+}
+
+.table-wrap {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+}
+
+.table-wrap table {
+    min-width: 560px;
+}
+
+.profile-card {
+    min-width: 0;
+}
+
+.btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.welcome-banner h2 {
+    overflow-wrap: anywhere;
+}
+
+.page-content,
+.main-area,
+.panel,
+.stat-card {
+    min-width: 0;
+}
+
+#toast-stack {
+    max-width: calc(100vw - 28px);
+}
+
+/* RESPONSIVE TAMBAHAN */
+
+@media (max-width: 900px) {
+    .dashboard-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        gap: 10px;
+    }
+
+    .topbar-right {
+        gap: 12px;
+    }
+
+    .welcome-banner {
+        padding: 23px;
+    }
+}
+
+@media (max-width: 760px) {
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .topbar {
+        padding: 0 11px;
+    }
+
+    .breadcrumb {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .breadcrumb strong {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+        gap: 7px;
+    }
+
+    .top-user {
+        gap: 6px;
+        max-width: 112px;
+    }
+
+    .top-user b {
+        max-width: 72px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .notification-popover {
+        right: 10px;
+        top: 58px;
+    }
+
+    .welcome-banner {
+        min-height: 0;
+        padding: 21px 18px;
+        gap: 10px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 18px;
+        line-height: 1.35;
+    }
+
+    .welcome-banner p {
+        font-size: 11px;
+    }
+
+    .welcome-avatar {
+        width: 58px;
+        height: 58px;
+    }
+
+    .welcome-meta {
+        font-size: 9px;
+        gap: 8px;
+    }
+
+    .stats-grid,
+    .student-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat-card {
+        min-width: 0;
+    }
+
+    .stat-card small {
+        font-size: 9px;
+    }
+
+    .stat-card strong {
+        font-size: 18px;
+        overflow-wrap: anywhere;
+    }
+
+    .next-prayer-card {
+        padding: 17px;
+    }
+
+    .next-prayer-card h3 {
+        font-size: 17px;
+    }
+
+    .next-prayer-symbol {
+        width: 46px;
+        height: 46px;
+    }
+
+    .prayer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .prayer-card {
+        min-width: 0;
+        padding: 12px;
+    }
+
+    .prayer-card b {
+        font-size: 11px;
+    }
+
+    .prayer-card strong {
+        font-size: 16px;
+    }
+
+    .panel {
+        min-width: 0;
+    }
+
+    .panel-head {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .profile-hero {
+        gap: 12px;
+    }
+
+    .profile-avatar {
+        width: 66px;
+        height: 66px;
+    }
+
+    .profile-identity h2 {
+        font-size: 16px;
+    }
+
+    .profile-hero > .btn {
+        width: 100%;
+    }
+
+    .profile-tools {
+        padding: 14px;
+    }
+
+    .install-card {
+        flex-wrap: wrap;
+    }
+
+    .install-card > div:nth-child(2) {
+        flex: 1 1 calc(100% - 60px);
+    }
+
+    .install-card > .btn {
+        width: 100%;
+    }
+
+    .profile-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .form-actions .btn {
+        flex: 1;
+    }
+
+    .page-heading {
+        flex-wrap: wrap;
+    }
+
+    .page-heading h1 {
+        font-size: 20px;
+    }
+
+    .table-wrap {
+        margin-inline: -2px;
+    }
+
+    .app-footer {
+        font-size: 9px;
+        line-height: 1.6;
+    }
+
+    .sidebar {
+        max-width: 85vw;
+    }
+}
+
+@media (max-width: 380px) {
+    .today-chip {
+        display: none;
+    }
+
+    .top-user {
+        max-width: 90px;
+    }
+
+    .top-user b {
+        max-width: 58px;
+    }
+
+    .welcome-avatar {
+        width: 48px;
+        height: 48px;
+    }
+
+    .stats-grid {
+        gap: 7px;
+    }
+
+    .stat-card {
+        padding: 10px;
+    }
+
+    .stat-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .prayer-grid {
+        gap: 7px;
+    }
+
+    .page-content {
+        padding-inline: 11px;
+    }
+}
+
+/* UKURAN IKON */
+
+.login-icon svg {
+    width: 29px;
+    height: 29px;
+}
+
+.visual-meta svg {
+    width: 15px;
+    height: 15px;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+.mini-school svg {
+    width: 20px;
+    height: 20px;
+}
+
+.today-chip svg {
+    width: 15px;
+    height: 15px;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+/* PERBEDAAN TAMPILAN MURID DAN GURU */
+
+.student-bottom-nav {
+    display: none;
+}
+
+.student-mode .sidebar {
+    display: none;
+}
+
+.student-mode .main-area {
+    margin-left: 0;
+}
+
+.student-mode .page-content {
+    width: min(1040px, 100%);
+    margin-inline: auto;
+}
+
+.student-mode .student-bottom-nav {
+    position: fixed;
+    z-index: 30;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    width: min(520px, calc(100% - 24px));
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #e3ebe8;
+    border-radius: 18px;
+    box-shadow: 0 12px 36px #102f5024;
+}
+
+.student-tab {
+    border: 0;
+    background: transparent;
+    color: #81918b;
+    border-radius: 12px;
+    padding: 7px 4px;
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+}
+
+.student-tab svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+.student-tab small {
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.student-tab.active {
+    background: #eaf6ef;
+    color: #147653;
+}
+
+.student-mode .app-footer {
+    padding-bottom: 92px;
+}
+
+.student-mode #menu-toggle {
+    display: none;
+}
+
+.student-identity {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 13px;
+}
+
+.student-identity span {
+    font-size: 10px;
+    color: #e2f2eb;
+    background: #ffffff16;
+    border: 1px solid #ffffff25;
+    padding: 7px 10px;
+    border-radius: 20px;
+}
+
+/* ABSENSI MURID */
+
+.student-scan-cta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: #fff8e9;
+    border: 1px solid #f2e6c9;
+    border-radius: 17px;
+    padding: 17px;
+    margin: 0 0 15px;
+}
+
+.student-scan-cta b,
+.student-scan-cta small {
+    display: block;
+}
+
+.student-scan-cta b {
+    font-size: 13px;
+    color: #654b20;
+}
+
+.student-scan-cta small {
+    font-size: 10px;
+    color: #927b4d;
+    line-height: 1.5;
+    margin-top: 5px;
+}
+
+.student-prayer-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.student-mode .page-content {
+    padding-bottom: 95px;
+}
+
+.scan-steps {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.scan-steps span {
+    font-size: 10px;
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #f0f4f2;
+    color: #81918a;
+}
+
+.scan-steps .step-active {
+    background: #e4f4eb;
+    color: #147653;
+    font-weight: 800;
+}
+
+/* BUKTI KEIKUTSERTAAN */
+
+.evidence-step {
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid #dcebe1;
+    border-radius: 16px;
+    background: #f9fcfa;
+    text-align: left;
+}
+
+.evidence-title h3 {
+    font-size: 15px;
+    margin: 0 0 5px;
+    color: #21435a;
+}
+
+.evidence-title p {
+    font-size: 11px;
+    color: #7e9086;
+    margin: 0 0 14px;
+}
+
+.evidence-picker {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.evidence-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 13px;
+}
+
+.evidence-preview:empty {
+    display: none;
+}
+
+.evidence-preview img {
+    width: 76px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #dfe9e2;
+}
+
+.evidence-preview b,
+.evidence-preview small {
+    display: block;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.evidence-preview small {
+    color: #8b9990;
+    margin-top: 4px;
+}
+
+/* LOKASI ABSENSI */
+
+.location-choice {
+    display: grid;
+    gap: 5px;
+    margin-top: 15px;
+    font-size: 11px;
+    color: #405c4e;
+}
+
+.location-choice label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.location-choice small {
+    font-size: 10px;
+    color: #84948a;
+    line-height: 1.5;
+}
+
+/* MODAL BUKTI */
+
+.evidence-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: #0c1c2bd9;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+}
+
+.evidence-modal {
+    position: relative;
+    background: #fff;
+    color: #263f50;
+    border-radius: 18px;
+    padding: 22px;
+    width: min(560px, 100%);
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.evidence-modal h3 {
+    margin: 8px 0 15px;
+}
+
+.evidence-modal img {
+    display: block;
+    width: 100%;
+    max-height: 55vh;
+    object-fit: contain;
+    background: #f3f6f5;
+    border-radius: 12px;
+}
+
+.evidence-modal p {
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+.evidence-modal small {
+    font-size: 10px;
+    color: #87958d;
+}
+
+.evidence-close {
+    float: right;
+}
+
+/* RESPONSIVE ABSENSI MURID */
+
+@media (max-width: 760px) {
+    .student-mode .page-content {
+        padding: 16px 13px 105px;
+    }
+
+    .student-scan-cta {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .student-scan-cta .btn {
+        width: 100%;
+    }
+
+    .student-prayer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .scan-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .scan-actions .btn {
+        flex: 1;
+        min-width: 130px;
+    }
+
+    .evidence-step {
+        padding: 14px;
+    }
+
+    .evidence-picker .btn {
+        flex: 1;
+        text-align: center;
+    }
+}
+
+/* PENGATURAN TEMA */
+
+.theme-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.theme-row b,
+.theme-row small {
+    display: block;
+}
+
+.theme-row b {
+    font-size: 12px;
+}
+
+.theme-row small {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.theme-row select {
+    min-width: 140px;
+}
+
+/* DARK MODE */
+
+html[data-theme="dark"] body {
+    background: #101a22;
+    color: #e6edf0;
+}
+
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .next-prayer-card,
+html[data-theme="dark"] .student-progress-card,
+html[data-theme="dark"] .admin-action,
+html[data-theme="dark"] .profile-tools,
+html[data-theme="dark"] .profile-hero {
+    background: #182630;
+    border-color: #2a3c47;
+    color: #e6edf0;
+}
+
+html[data-theme="dark"] .page-heading h1,
+html[data-theme="dark"] .panel-head h3,
+html[data-theme="dark"] .stat-card strong,
+html[data-theme="dark"] .next-prayer-card h3,
+html[data-theme="dark"] .student-history-row b,
+html[data-theme="dark"] .profile-identity h2 {
+    color: #e6edf0;
+}
+
+html[data-theme="dark"] .student-bottom-nav {
+    background: #182630;
+    border-color: #2a3c47;
+}
+
+html[data-theme="dark"] .prayer-card {
+    background: #1c2b34;
+    border-color: #30434d;
+}
+
+html[data-theme="dark"] .prayer-card b {
+    color: #e6edf0;
+}
+
+html[data-theme="dark"] .student-scan-cta {
+    background: #332c1e;
+    border-color: #5b4a2c;
+}
+
+html[data-theme="dark"] .profile-card,
+html[data-theme="dark"] .evidence-step {
+    background: #1c2b34;
+    border-color: #30434d;
+}
+
+html[data-theme="dark"] .form-field input,
+html[data-theme="dark"] .field-control,
+html[data-theme="dark"] .form-field select {
+    background: #182630;
+    border-color: #354954;
+    color: #e6edf0;
+}
+
+html[data-theme="dark"] .app-footer {
+    border-color: #2a3c47;
+}
+
+html[data-theme="dark"] .notification-popover {
+    background: #182630;
+    border-color: #30434d;
+    color: #e6edf0;
+}

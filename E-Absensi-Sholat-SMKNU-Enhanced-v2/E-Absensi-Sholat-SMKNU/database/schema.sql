@@ -1,0 +1,2 @@
+-- Schema dasar tetap berada pada project Supabase aktif.
+-- Untuk fitur tambahan versi ini, jalankan database/migrations/001_profile_photos_and_reminders.sql.
