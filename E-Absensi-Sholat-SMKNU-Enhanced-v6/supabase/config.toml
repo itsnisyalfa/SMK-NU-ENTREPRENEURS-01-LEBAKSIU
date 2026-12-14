@@ -1,0 +1,10 @@
+project_id = "e-absensi-sholat-smknu"
+
+[functions.create-user]
+verify_jwt = true
+
+[functions.create-session]
+verify_jwt = true
+
+[functions.scan-attendance]
+verify_jwt = true
